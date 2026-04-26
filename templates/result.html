@@ -1,0 +1,562 @@
+{% extends "base.html" %}
+
+{% block title %}Результаты викторины{% endblock %}
+
+{% block styles %}
+<style>
+    :root {
+        --success: #00b894;
+        --danger: #ff7675;
+        --warning: #fdcb6e;
+    }
+
+    .result-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+        perspective: 1000px;
+    }
+
+    .result-header {
+        text-align: center;
+        margin-bottom: 40px;
+        position: relative;
+    }
+
+    .result-header h1 {
+        color: white;
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+        text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    }
+
+    .result-header h1::after {
+        content: '';
+        display: block;
+        width: 80px;
+        height: 4px;
+        background: linear-gradient(90deg, var(--primary), var(--accent));
+        margin: 15px auto 0;
+        border-radius: 2px;
+    }
+
+    .score-card {
+        background: linear-gradient(135deg, rgba(108, 92, 231, 0.2), rgba(22, 33, 62, 0.8));
+        color: white;
+        padding: 30px;
+        border-radius: 15px;
+        font-size: 28px;
+        text-align: center;
+        margin-bottom: 40px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        border: 1px solid rgba(255,255,255,0.1);
+        position: relative;
+        overflow: hidden;
+        backdrop-filter: blur(5px);
+        transition: transform 0.4s ease;
+    }
+
+    .score-card::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(108, 92, 231, 0.15) 0%, transparent 70%);
+        animation: rotate 20s linear infinite;
+        z-index: -1;
+    }
+
+    @keyframes rotate {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    .score-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(108, 92, 231, 0.4);
+    }
+
+    .time-info {
+        text-align: center;
+        margin: 30px 0;
+        font-size: 1.2rem;
+        color: var(--accent);
+        background: rgba(0, 206, 201, 0.1);
+        padding: 20px;
+        border-radius: 12px;
+        border: 1px solid rgba(0, 206, 201, 0.2);
+        backdrop-filter: blur(5px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .time-details {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        flex-wrap: wrap;
+        margin-top: 15px;
+    }
+
+    .time-detail-item {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 12px 20px;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .time-detail-item i {
+        font-size: 1.1rem;
+    }
+
+    .time-detail-value {
+        font-weight: 600;
+        color: var(--accent);
+    }
+
+    .question-results {
+        margin-bottom: 40px;
+    }
+
+    .question-card {
+        padding: 30px;
+        margin-bottom: 25px;
+        border-radius: 15px;
+        background: var(--card-bg);
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        border: 1px solid rgba(255,255,255,0.1);
+        transition: all 0.4s ease;
+        opacity: 0;
+        transform: translateY(20px);
+        animation: fadeInUp 0.6s ease-out forwards;
+    }
+
+    @keyframes fadeInUp {
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .question-card:hover {
+        transform: translateY(-5px) !important;
+        box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+    }
+
+    .question-card.correct {
+        border-left: 5px solid var(--success);
+    }
+
+    .question-card.incorrect {
+        border-left: 5px solid var(--danger);
+    }
+
+    .question-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, rgba(108, 92, 231, 0.03), transparent);
+        z-index: -1;
+    }
+
+    .question-topic {
+        color: var(--accent);
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        display: flex;
+        align-items: center;
+    }
+
+    .question-topic i {
+        margin-right: 8px;
+        font-size: 1.1rem;
+    }
+
+    .question-text {
+        font-weight: 600;
+        margin-bottom: 25px;
+        font-size: 1.2rem;
+        color: white;
+        line-height: 1.5;
+    }
+
+    .answer-section {
+        margin-top: 20px;
+    }
+
+    .answer-label {
+        font-size: 0.9rem;
+        color: var(--text-light);
+        margin-bottom: 10px;
+        display: block;
+        font-weight: 500;
+    }
+
+    .answer {
+        padding: 18px;
+        border-radius: 10px;
+        margin-bottom: 15px;
+        font-weight: 500;
+        position: relative;
+        padding-left: 50px;
+        transition: all 0.3s ease;
+    }
+
+    .answer::before {
+        content: '';
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Font Awesome 5 Free';
+        font-weight: 900;
+        color: white;
+    }
+
+    .correct-answer {
+        background: rgba(0, 184, 148, 0.15);
+        color: var(--success);
+        border-left: 3px solid var(--success);
+    }
+
+    .correct-answer::before {
+        content: '✓';
+        background: var(--success);
+    }
+
+    .user-answer {
+        background: rgba(255, 118, 117, 0.15);
+        color: var(--danger);
+        border-left: 3px solid var(--danger);
+    }
+
+    .user-answer::before {
+        content: '✗';
+        background: var(--danger);
+    }
+
+    .leaderboard-section {
+        margin-top: 50px;
+        padding: 30px;
+        background: linear-gradient(135deg, rgba(22, 33, 62, 0.8), rgba(29, 43, 83, 0.9));
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        border: 1px solid rgba(255,255,255,0.1);
+        backdrop-filter: blur(5px);
+    }
+
+    .leaderboard-title {
+        text-align: center;
+        margin-bottom: 30px;
+        color: white;
+        font-size: 1.8rem;
+        position: relative;
+    }
+
+    .leaderboard-title::after {
+        content: '';
+        display: block;
+        width: 60px;
+        height: 3px;
+        background: var(--accent);
+        margin: 15px auto 0;
+        border-radius: 3px;
+    }
+
+    .leaderboard-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0 10px;
+        margin-bottom: 20px;
+    }
+
+    .leaderboard-table thead {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+
+    .leaderboard-table th {
+        background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+        color: white;
+        padding: 18px;
+        text-align: left;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        font-size: 0.85em;
+        border: none;
+    }
+
+    .leaderboard-table th:first-child {
+        border-radius: 10px 0 0 10px;
+    }
+
+    .leaderboard-table th:last-child {
+        border-radius: 0 10px 10px 0;
+    }
+
+    .leaderboard-table td {
+        padding: 15px 18px;
+        color: var(--text-light);
+        background: rgba(255,255,255,0.03);
+        border: none;
+        position: relative;
+    }
+
+    .leaderboard-table td:first-child {
+        border-radius: 10px 0 0 10px;
+    }
+
+    .leaderboard-table td:last-child {
+        border-radius: 0 10px 10px 0;
+    }
+
+    .leaderboard-table tr:hover td {
+        background: rgba(108, 92, 231, 0.1);
+    }
+
+    .current-user-row td {
+        background: rgba(0, 206, 201, 0.15) !important;
+        color: white !important;
+        font-weight: 600;
+    }
+
+    .buttons-container {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 50px;
+        flex-wrap: wrap;
+    }
+
+    .btn {
+        padding: 18px 30px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.4s ease;
+        text-align: center;
+        min-width: 220px;
+        box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        position: relative;
+        overflow: hidden;
+        border: none;
+        font-size: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+        transition: 0.5s;
+    }
+
+    .btn:hover::before {
+        left: 100%;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+        color: white;
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 25px rgba(108, 92, 231, 0.4);
+    }
+
+    .btn-secondary {
+        background: rgba(255,255,255,0.1);
+        color: white;
+        border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .btn-secondary:hover {
+        background: rgba(255,255,255,0.2);
+        transform: translateY(-5px);
+        box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+    }
+
+    /* Анимации задержки для вопросов */
+    .question-card:nth-child(1) { animation-delay: 0.1s; }
+    .question-card:nth-child(2) { animation-delay: 0.2s; }
+    .question-card:nth-child(3) { animation-delay: 0.3s; }
+    .question-card:nth-child(4) { animation-delay: 0.4s; }
+    .question-card:nth-child(5) { animation-delay: 0.5s; }
+    .question-card:nth-child(6) { animation-delay: 0.6s; }
+    .question-card:nth-child(7) { animation-delay: 0.7s; }
+    .question-card:nth-child(8) { animation-delay: 0.8s; }
+    .question-card:nth-child(9) { animation-delay: 0.9s; }
+    .question-card:nth-child(10) { animation-delay: 1.0s; }
+
+    /* Адаптивность */
+    @media (max-width: 768px) {
+        .result-container {
+            padding: 15px;
+        }
+
+        .result-header h1 {
+            font-size: 2rem;
+        }
+
+        .score-card {
+            padding: 25px;
+            font-size: 1.5rem;
+        }
+
+        .time-details {
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .question-card {
+            padding: 20px;
+        }
+
+        .leaderboard-section {
+            padding: 20px;
+        }
+
+        .buttons-container {
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .btn {
+            width: 100%;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .result-header h1 {
+            font-size: 1.8rem;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+        }
+
+        .answer {
+            padding: 15px 15px 15px 45px;
+        }
+
+        .leaderboard-table {
+            font-size: 0.9rem;
+        }
+
+        .leaderboard-table th,
+        .leaderboard-table td {
+            padding: 12px 10px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="result-container">
+    <div class="result-header">
+        <h1>🎯 Результаты викторины</h1>
+    </div>
+
+    <div class="score-card">
+        Ваш результат: <strong>{{ score }}</strong> из <strong>{{ total }}</strong> баллов
+    </div>
+
+<div class="time-info">
+    ⏱ Время прохождения: <strong>{{ "%.2f"|format(time_taken) }}</strong> сек
+    <div class="time-detail-item">
+        <i class="fas fa-stopwatch"></i>
+        <span>На вопрос:</span>
+        <span class="time-detail-value">{{ "%.2f"|format(time_taken/5) }} сек</span>
+    </div>
+</div>
+
+    <div class="question-results">
+        {% for q in questions %}
+            <div class="question-card {% if q.is_correct %}correct{% else %}incorrect{% endif %}"
+                 style="animation-delay: {{ loop.index * 0.1 }}s">
+                <div class="question-topic">
+                    {% if q.is_correct %}
+                        <i class="fas fa-check-circle" style="color: var(--success);"></i>
+                    {% else %}
+                        <i class="fas fa-times-circle" style="color: var(--danger);"></i>
+                    {% endif %}
+                    {{ q.topic }}
+                </div>
+                <div class="question-text">{{ q.question }}</div>
+
+                <div class="answer-section">
+                    {% if not q.is_correct %}
+                        <span class="answer-label">Ваш ответ:</span>
+                        <div class="answer user-answer">{{ q.user_answer }}</div>
+
+                        <span class="answer-label">Правильный ответ:</span>
+                        <div class="answer correct-answer">{{ q.correct_answer }}</div>
+                    {% else %}
+                        <div class="answer correct-answer">
+                            {{ q.correct_answer }}
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="leaderboard-section">
+        <h2 class="leaderboard-title">🏆 Топ участников</h2>
+        <table class="leaderboard-table">
+            <thead>
+                <tr>
+                    <th>Место</th>
+                    <th>Имя</th>
+                    <th>Баллы</th>
+                    <th>Время</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in leaderboard %}
+                <tr {% if user.name == session['user_name'] %}class="current-user-row"{% endif %}>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ user.name }}</td>
+                    <td>{{ user.score }}</td>
+                    <td>{{ "%.2f"|format(user.time) }} сек</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="buttons-container">
+        <a href="/start_quiz" class="btn btn-primary">
+            <i class="fas fa-redo"></i> Пройти еще раз
+        </a>
+        <a href="/leaderboard" class="btn btn-secondary">
+            <i class="fas fa-trophy"></i> Полная таблица
+        </a>
+    </div>
+</div>
+{% endblock %}

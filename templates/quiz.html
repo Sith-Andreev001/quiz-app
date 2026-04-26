@@ -1,0 +1,215 @@
+{% extends "base.html" %}
+
+{% block title %}Вопрос викторины{% endblock %}
+
+{% block styles %}
+<style>
+    .question-header {
+        margin-bottom: 30px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .topic {
+        color: var(--accent);
+        font-weight: 600;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 10px;
+    }
+
+    .question-text {
+        font-size: 22px;
+        margin: 15px 0;
+        color: var(--text);
+        line-height: 1.5;
+    }
+
+    .options {
+        margin: 30px 0;
+    }
+
+    .option {
+        display: block;
+        margin: 15px 0;
+        padding: 18px 20px;
+        background-color: rgba(255,255,255,0.05);
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border-left: 4px solid transparent;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .option:hover {
+        background-color: rgba(108, 92, 231, 0.15);
+        border-left: 4px solid var(--primary);
+        transform: translateX(5px);
+    }
+
+    .option input {
+        margin-right: 15px;
+        transform: scale(1.2);
+    }
+
+    .progress {
+        font-size: 14px;
+        color: var(--text-light);
+        margin-top: 30px;
+        text-align: center;
+    }
+
+    .question-image {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        margin-bottom: 25px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .timer {
+        font-size: 18px;
+        font-weight: 600;
+        text-align: center;
+        margin: 20px 0;
+        padding: 12px;
+        background-color: rgba(0, 206, 201, 0.1);
+        border-radius: 8px;
+        color: var(--accent);
+        border: 1px solid rgba(0, 206, 201, 0.2);
+    }
+
+    .timer-warning {
+        color: var(--danger);
+        animation: pulse 1s infinite;
+        background-color: rgba(231, 76, 60, 0.1);
+        border-color: rgba(231, 76, 60, 0.2);
+    }
+
+    @keyframes pulse {
+        0% { opacity: 1; }
+        50% { opacity: 0.7; }
+        100% { opacity: 1; }
+    }
+
+    .badge {
+        display: inline-block;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        margin-top: 10px;
+    }
+
+    .badge-easy {
+        background-color: rgba(85, 239, 196, 0.2);
+        color: var(--success);
+    }
+
+    .badge-medium {
+        background-color: rgba(253, 203, 110, 0.2);
+        color: var(--warning);
+    }
+
+    .badge-hard {
+        background-color: rgba(255, 118, 117, 0.2);
+        color: var(--danger);
+    }
+
+    .submit-btn {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        padding: 15px;
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        transition: all 0.3s ease;
+    }
+
+    .submit-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 15px rgba(108, 92, 231, 0.3);
+    }
+</style>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        let timeLeft = {{ remaining_time }};
+        const timerElement = document.querySelector('.timer');
+
+        function updateTimer() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            const formattedTime = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
+            timerElement.textContent = `Осталось времени: ${formattedTime}`;
+
+            if (timeLeft <= 20) {
+                timerElement.classList.add('timer-warning');
+            }
+
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                window.location.href = "/timeout";
+            }
+
+            timeLeft--;
+        }
+
+        updateTimer();
+        const timerInterval = setInterval(updateTimer, 1000);
+
+        // Подсветка выбранного варианта
+        const options = document.querySelectorAll('.option');
+        options.forEach(option => {
+            option.addEventListener('click', function() {
+                options.forEach(opt => opt.style.backgroundColor = 'rgba(255,255,255,0.05)');
+                this.style.backgroundColor = 'rgba(108, 92, 231, 0.2)';
+            });
+        });
+    });
+</script>
+{% endblock %}
+
+{% block content %}
+<div class="card fade-in" style="max-width: 800px; margin: 2rem auto; border: 1px solid rgba(255,255,255,0.1);">
+    <div class="question-header">
+        <div class="topic">{{ question.topic }}</div>
+        <h2 class="question-text">{{ question.question }}</h2>
+        <span class="badge badge-{{ question.difficulty }}">
+            {% if question.difficulty == 'easy' %}Легкий
+            {% elif question.difficulty == 'medium' %}Средний
+            {% else %}Сложный{% endif %}
+        </span>
+    </div>
+
+    <div class="timer">Осталось времени: --:--</div>
+
+    {% if question.get('image') %}
+        <img src="{{ url_for('static', filename='images/' + question.image) }}"
+             class="question-image"
+             alt="Изображение для вопроса">
+    {% endif %}
+
+    <form method="POST" action="/quiz">
+        <div class="options">
+            {% for option in question.options %}
+                <label class="option">
+                    <input type="radio" name="answer" value="{{ loop.index0 }}" required>
+                    <span>{{ option }}</span>
+                </label>
+            {% endfor %}
+        </div>
+
+        <button type="submit" class="btn btn-block submit-btn">Ответить</button>
+    </form>
+
+    <div class="progress">
+        Вопрос {{ session.current + 1 }} из {{ session.questions|length }}
+    </div>
+</div>
+{% endblock %}

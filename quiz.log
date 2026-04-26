@@ -1,0 +1,265 @@
+import logging
+from logging.handlers import RotatingFileHandler
+
+# РќР°СЃС‚СЂРѕР№РєР° Р»РѕРіРёСЂРѕРІР°РЅРёСЏ
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(levelname)s - %(message)s',
+    handlers=[
+        RotatingFileHandler('quiz.log', maxBytes=100000, backupCount=3),  # Р›РѕРіРё С…СЂР°РЅСЏС‚СЃСЏ РІ 3 С„Р°Р№Р»Р°С… РїРѕ 100 РљР‘
+        logging.StreamHandler()  # Р’С‹РІРѕРґ РІ РєРѕРЅСЃРѕР»СЊ
+    ]
+)
+logger = logging.getLogger(__name__)2025-07-20 15:56:19,690 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-07-20 15:56:19,690 - INFO - [33mPress CTRL+C to quit[0m
+2025-07-20 15:56:19,696 - INFO -  * Restarting with stat
+2025-07-20 15:56:19,968 - WARNING -  * Debugger is active!
+2025-07-20 15:56:19,972 - INFO -  * Debugger PIN: 919-606-105
+2025-07-20 15:56:29,725 - INFO - 127.0.0.1 - - [20/Jul/2025 15:56:29] "GET / HTTP/1.1" 200 -
+2025-07-20 15:56:30,936 - INFO - 127.0.0.1 - - [20/Jul/2025 15:56:30] "[32mGET /start_quiz HTTP/1.1[0m" 302 -
+2025-07-20 15:56:30,964 - INFO - 127.0.0.1 - - [20/Jul/2025 15:56:30] "GET /quiz HTTP/1.1" 200 -
+2025-07-20 15:56:32,407 - INFO - 127.0.0.1 - - [20/Jul/2025 15:56:32] "POST /quiz HTTP/1.1" 200 -
+2025-07-20 15:56:33,357 - INFO - 127.0.0.1 - - [20/Jul/2025 15:56:33] "POST /quiz HTTP/1.1" 200 -
+2025-07-20 15:56:34,231 - INFO - 127.0.0.1 - - [20/Jul/2025 15:56:34] "POST /quiz HTTP/1.1" 200 -
+2025-07-20 15:56:34,275 - INFO - 127.0.0.1 - - [20/Jul/2025 15:56:34] "GET /static/images/peresvet_chelyus.jpg HTTP/1.1" 200 -
+2025-07-20 15:56:35,702 - INFO - 127.0.0.1 - - [20/Jul/2025 15:56:35] "POST /quiz HTTP/1.1" 200 -
+2025-07-20 15:56:36,678 - INFO - 127.0.0.1 - - [20/Jul/2025 15:56:36] "[32mPOST /quiz HTTP/1.1[0m" 302 -
+2025-07-20 15:56:36,710 - INFO - 127.0.0.1 - - [20/Jul/2025 15:56:36] "GET /result HTTP/1.1" 200 -
+2025-07-20 15:56:42,872 - INFO - 127.0.0.1 - - [20/Jul/2025 15:56:42] "GET /leaderboard HTTP/1.1" 200 -
+2025-07-20 16:01:17,329 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-07-20 16:01:17,329 - INFO - [33mPress CTRL+C to quit[0m
+2025-07-20 16:01:17,330 - INFO -  * Restarting with stat
+2025-07-20 16:01:17,604 - WARNING -  * Debugger is active!
+2025-07-20 16:01:17,608 - INFO -  * Debugger PIN: 919-606-105
+2025-07-20 16:01:19,225 - INFO - 127.0.0.1 - - [20/Jul/2025 16:01:19] "GET / HTTP/1.1" 200 -
+2025-07-20 16:01:20,178 - INFO - 127.0.0.1 - - [20/Jul/2025 16:01:20] "[32mGET /start_quiz HTTP/1.1[0m" 302 -
+2025-07-20 16:01:20,189 - INFO - 127.0.0.1 - - [20/Jul/2025 16:01:20] "GET /quiz HTTP/1.1" 200 -
+2025-07-20 16:01:21,577 - INFO - 127.0.0.1 - - [20/Jul/2025 16:01:21] "POST /quiz HTTP/1.1" 200 -
+2025-07-20 16:01:22,486 - INFO - 127.0.0.1 - - [20/Jul/2025 16:01:22] "POST /quiz HTTP/1.1" 200 -
+2025-07-20 16:01:23,360 - INFO - 127.0.0.1 - - [20/Jul/2025 16:01:23] "POST /quiz HTTP/1.1" 200 -
+2025-07-20 16:01:24,294 - INFO - 127.0.0.1 - - [20/Jul/2025 16:01:24] "POST /quiz HTTP/1.1" 200 -
+2025-07-20 16:01:24,342 - INFO - 127.0.0.1 - - [20/Jul/2025 16:01:24] "GET /static/images/black_hole.jpg HTTP/1.1" 200 -
+2025-07-20 16:01:25,388 - INFO - 127.0.0.1 - - [20/Jul/2025 16:01:25] "[32mPOST /quiz HTTP/1.1[0m" 302 -
+2025-07-20 16:01:25,411 - INFO - 127.0.0.1 - - [20/Jul/2025 16:01:25] "[35m[1mGET /result HTTP/1.1[0m" 500 -
+2025-07-20 16:01:25,427 - INFO - 127.0.0.1 - - [20/Jul/2025 16:01:25] "[36mGET /result?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2025-07-20 16:01:25,459 - INFO - 127.0.0.1 - - [20/Jul/2025 16:01:25] "[36mGET /result?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2025-07-20 16:01:25,465 - INFO - 127.0.0.1 - - [20/Jul/2025 16:01:25] "GET /result?__debugger__=yes&cmd=resource&f=console.png&s=mXuU0FfifEnlGF6rtfjm HTTP/1.1" 200 -
+2025-07-20 16:01:25,492 - INFO - 127.0.0.1 - - [20/Jul/2025 16:01:25] "[36mGET /result?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1[0m" 304 -
+2025-07-20 16:05:18,288 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-07-20 16:05:18,288 - INFO - [33mPress CTRL+C to quit[0m
+2025-07-20 16:05:18,289 - INFO -  * Restarting with stat
+2025-07-20 16:05:18,563 - WARNING -  * Debugger is active!
+2025-07-20 16:05:18,566 - INFO -  * Debugger PIN: 919-606-105
+2025-07-20 16:05:19,640 - WARNING - Сессия прервана по таймауту для Артём Андреев
+2025-07-20 16:05:19,641 - INFO - 127.0.0.1 - - [20/Jul/2025 16:05:19] "[32mGET / HTTP/1.1[0m" 302 -
+2025-07-20 16:05:19,671 - INFO - 127.0.0.1 - - [20/Jul/2025 16:05:19] "GET /timeout HTTP/1.1" 200 -
+2025-07-20 16:07:17,157 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-07-20 16:07:17,157 - INFO - [33mPress CTRL+C to quit[0m
+2025-07-20 16:07:17,158 - INFO -  * Restarting with stat
+2025-07-20 16:07:17,426 - WARNING -  * Debugger is active!
+2025-07-20 16:07:17,430 - INFO -  * Debugger PIN: 919-606-105
+2025-07-20 16:07:18,146 - INFO - 127.0.0.1 - - [20/Jul/2025 16:07:18] "[32mGET / HTTP/1.1[0m" 302 -
+2025-07-20 16:07:18,171 - INFO - 127.0.0.1 - - [20/Jul/2025 16:07:18] "GET /login HTTP/1.1" 200 -
+2025-07-20 16:07:24,401 - INFO - 127.0.0.1 - - [20/Jul/2025 16:07:24] "[32mPOST /login HTTP/1.1[0m" 302 -
+2025-07-20 16:07:24,405 - INFO - 127.0.0.1 - - [20/Jul/2025 16:07:24] "GET / HTTP/1.1" 200 -
+2025-07-20 16:07:26,488 - INFO - 127.0.0.1 - - [20/Jul/2025 16:07:26] "[32mGET /start_quiz HTTP/1.1[0m" 302 -
+2025-07-20 16:07:26,499 - INFO - 127.0.0.1 - - [20/Jul/2025 16:07:26] "GET /quiz HTTP/1.1" 200 -
+2025-07-20 16:07:26,560 - INFO - 127.0.0.1 - - [20/Jul/2025 16:07:26] "GET /static/images/moon.jpg HTTP/1.1" 200 -
+2025-07-20 16:07:28,120 - INFO - 127.0.0.1 - - [20/Jul/2025 16:07:28] "POST /quiz HTTP/1.1" 200 -
+2025-07-20 16:07:28,992 - INFO - 127.0.0.1 - - [20/Jul/2025 16:07:28] "POST /quiz HTTP/1.1" 200 -
+2025-07-20 16:07:30,160 - INFO - 127.0.0.1 - - [20/Jul/2025 16:07:30] "POST /quiz HTTP/1.1" 200 -
+2025-07-20 16:07:31,063 - INFO - 127.0.0.1 - - [20/Jul/2025 16:07:31] "POST /quiz HTTP/1.1" 200 -
+2025-07-20 16:07:31,086 - INFO - 127.0.0.1 - - [20/Jul/2025 16:07:31] "GET /static/images/mona_lisa.jpg HTTP/1.1" 200 -
+2025-07-20 16:07:33,295 - INFO - 127.0.0.1 - - [20/Jul/2025 16:07:33] "[32mPOST /quiz HTTP/1.1[0m" 302 -
+2025-07-20 16:07:33,306 - INFO - 127.0.0.1 - - [20/Jul/2025 16:07:33] "[35m[1mGET /result HTTP/1.1[0m" 500 -
+2025-07-20 16:07:33,320 - INFO - 127.0.0.1 - - [20/Jul/2025 16:07:33] "[36mGET /result?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2025-07-20 16:07:33,322 - INFO - 127.0.0.1 - - [20/Jul/2025 16:07:33] "[36mGET /result?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2025-07-20 16:07:33,347 - INFO - 127.0.0.1 - - [20/Jul/2025 16:07:33] "GET /result?__debugger__=yes&cmd=resource&f=console.png&s=JoEl7bEeUi6CIgmNLOHD HTTP/1.1" 200 -
+2025-07-20 16:08:49,698 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-07-20 16:08:49,699 - INFO - [33mPress CTRL+C to quit[0m
+2025-07-20 16:08:49,700 - INFO -  * Restarting with stat
+2025-07-20 16:08:49,975 - WARNING -  * Debugger is active!
+2025-07-20 16:08:49,978 - INFO -  * Debugger PIN: 919-606-105
+2025-07-20 16:08:51,281 - INFO - 127.0.0.1 - - [20/Jul/2025 16:08:51] "GET / HTTP/1.1" 200 -
+2025-07-20 16:08:53,600 - INFO - 127.0.0.1 - - [20/Jul/2025 16:08:53] "[32mGET /start_quiz HTTP/1.1[0m" 302 -
+2025-07-20 16:08:53,603 - INFO - 127.0.0.1 - - [20/Jul/2025 16:08:53] "[32mGET /timeout HTTP/1.1[0m" 302 -
+2025-07-20 16:08:53,607 - INFO - 127.0.0.1 - - [20/Jul/2025 16:08:53] "[32mGET /timeout HTTP/1.1[0m" 302 -
+2025-07-20 16:08:53,609 - INFO - 127.0.0.1 - - [20/Jul/2025 16:08:53] "[32mGET /timeout HTTP/1.1[0m" 302 -
+2025-07-20 16:08:53,611 - INFO - 127.0.0.1 - - [20/Jul/2025 16:08:53] "[32mGET /timeout HTTP/1.1[0m" 302 -
+2025-07-20 16:08:53,613 - INFO - 127.0.0.1 - - [20/Jul/2025 16:08:53] "[32mGET /timeout HTTP/1.1[0m" 302 -
+2025-07-20 16:08:53,615 - INFO - 127.0.0.1 - - [20/Jul/2025 16:08:53] "[32mGET /timeout HTTP/1.1[0m" 302 -
+2025-07-20 16:08:53,617 - INFO - 127.0.0.1 - - [20/Jul/2025 16:08:53] "[32mGET /timeout HTTP/1.1[0m" 302 -
+2025-07-20 16:08:53,619 - INFO - 127.0.0.1 - - [20/Jul/2025 16:08:53] "[32mGET /timeout HTTP/1.1[0m" 302 -
+2025-07-20 16:08:53,621 - INFO - 127.0.0.1 - - [20/Jul/2025 16:08:53] "[32mGET /timeout HTTP/1.1[0m" 302 -
+2025-07-20 16:08:53,623 - INFO - 127.0.0.1 - - [20/Jul/2025 16:08:53] "[32mGET /timeout HTTP/1.1[0m" 302 -
+2025-07-20 16:08:53,625 - INFO - 127.0.0.1 - - [20/Jul/2025 16:08:53] "[32mGET /timeout HTTP/1.1[0m" 302 -
+2025-07-20 16:08:53,627 - INFO - 127.0.0.1 - - [20/Jul/2025 16:08:53] "[32mGET /timeout HTTP/1.1[0m" 302 -
+2025-07-20 16:08:53,628 - INFO - 127.0.0.1 - - [20/Jul/2025 16:08:53] "[32mGET /timeout HTTP/1.1[0m" 302 -
+2025-07-20 16:08:53,630 - INFO - 127.0.0.1 - - [20/Jul/2025 16:08:53] "[32mGET /timeout HTTP/1.1[0m" 302 -
+2025-07-20 16:08:53,632 - INFO - 127.0.0.1 - - [20/Jul/2025 16:08:53] "[32mGET /timeout HTTP/1.1[0m" 302 -
+2025-07-20 16:08:53,634 - INFO - 127.0.0.1 - - [20/Jul/2025 16:08:53] "[32mGET /timeout HTTP/1.1[0m" 302 -
+2025-07-20 16:08:53,636 - INFO - 127.0.0.1 - - [20/Jul/2025 16:08:53] "[32mGET /timeout HTTP/1.1[0m" 302 -
+2025-07-20 16:08:53,637 - INFO - 127.0.0.1 - - [20/Jul/2025 16:08:53] "[32mGET /timeout HTTP/1.1[0m" 302 -
+2025-07-20 16:08:53,639 - INFO - 127.0.0.1 - - [20/Jul/2025 16:08:53] "[32mGET /timeout HTTP/1.1[0m" 302 -
+2025-07-20 16:08:54,671 - INFO - 127.0.0.1 - - [20/Jul/2025 16:08:54] "[32mGET /timeout HTTP/1.1[0m" 302 -
+2025-07-20 16:08:54,676 - INFO - 127.0.0.1 - - [20/Jul/2025 16:08:54] "[32mGET /timeout HTTP/1.1[0m" 302 -
+2025-07-20 16:08:54,679 - INFO - 127.0.0.1 - - [20/Jul/2025 16:08:54] "[32mGET /timeout HTTP/1.1[0m" 302 -
+2025-07-20 16:08:54,681 - INFO - 127.0.0.1 - - [20/Jul/2025 16:08:54] "[32mGET /timeout HTTP/1.1[0m" 302 -
+2025-07-20 16:08:54,683 - INFO - 127.0.0.1 - - [20/Jul/2025 16:08:54] "[32mGET /timeout HTTP/1.1[0m" 302 -
+2025-07-20 16:08:54,685 - INFO - 127.0.0.1 - - [20/Jul/2025 16:08:54] "[32mGET /timeout HTTP/1.1[0m" 302 -
+2025-07-20 16:08:54,689 - INFO - 127.0.0.1 - - [20/Jul/2025 16:08:54] "[32mGET /timeout HTTP/1.1[0m" 302 -
+2025-07-20 16:08:54,691 - INFO - 127.0.0.1 - - [20/Jul/2025 16:08:54] "[32mGET /timeout HTTP/1.1[0m" 302 -
+2025-07-20 16:08:54,692 - INFO - 127.0.0.1 - - [20/Jul/2025 16:08:54] "[32mGET /timeout HTTP/1.1[0m" 302 -
+2025-07-20 16:08:54,694 - INFO - 127.0.0.1 - - [20/Jul/2025 16:08:54] "[32mGET /timeout HTTP/1.1[0m" 302 -
+2025-07-20 16:08:54,696 - INFO - 127.0.0.1 - - [20/Jul/2025 16:08:54] "[32mGET /timeout HTTP/1.1[0m" 302 -
+2025-07-20 16:08:54,698 - INFO - 127.0.0.1 - - [20/Jul/2025 16:08:54] "[32mGET /timeout HTTP/1.1[0m" 302 -
+2025-07-20 16:08:54,700 - INFO - 127.0.0.1 - - [20/Jul/2025 16:08:54] "[32mGET /timeout HTTP/1.1[0m" 302 -
+2025-07-20 16:08:54,701 - INFO - 127.0.0.1 - - [20/Jul/2025 16:08:54] "[32mGET /timeout HTTP/1.1[0m" 302 -
+2025-07-20 16:08:54,704 - INFO - 127.0.0.1 - - [20/Jul/2025 16:08:54] "[32mGET /timeout HTTP/1.1[0m" 302 -
+2025-07-20 16:08:54,706 - INFO - 127.0.0.1 - - [20/Jul/2025 16:08:54] "[32mGET /timeout HTTP/1.1[0m" 302 -
+2025-07-20 16:08:54,707 - INFO - 127.0.0.1 - - [20/Jul/2025 16:08:54] "[32mGET /timeout HTTP/1.1[0m" 302 -
+2025-07-20 16:08:54,709 - INFO - 127.0.0.1 - - [20/Jul/2025 16:08:54] "[32mGET /timeout HTTP/1.1[0m" 302 -
+2025-07-20 16:08:54,711 - INFO - 127.0.0.1 - - [20/Jul/2025 16:08:54] "[32mGET /timeout HTTP/1.1[0m" 302 -
+2025-07-20 16:08:54,712 - INFO - 127.0.0.1 - - [20/Jul/2025 16:08:54] "[32mGET /timeout HTTP/1.1[0m" 302 -
+2025-07-20 16:15:13,800 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-07-20 16:15:13,800 - INFO - [33mPress CTRL+C to quit[0m
+2025-07-20 16:15:13,801 - INFO -  * Restarting with stat
+2025-07-20 16:15:14,073 - WARNING -  * Debugger is active!
+2025-07-20 16:15:14,076 - INFO -  * Debugger PIN: 919-606-105
+2025-07-20 16:15:15,260 - INFO - 127.0.0.1 - - [20/Jul/2025 16:15:15] "GET / HTTP/1.1" 200 -
+2025-07-20 16:15:16,520 - WARNING - Таймаут для Артём Андреев
+2025-07-20 16:15:16,521 - INFO - 127.0.0.1 - - [20/Jul/2025 16:15:16] "[32mGET /start_quiz HTTP/1.1[0m" 302 -
+2025-07-20 16:15:16,523 - WARNING - Таймаут для Артём Андреев
+2025-07-20 16:15:16,525 - INFO - 127.0.0.1 - - [20/Jul/2025 16:15:16] "GET /timeout HTTP/1.1" 200 -
+2025-07-20 16:18:47,351 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-07-20 16:18:47,351 - INFO - [33mPress CTRL+C to quit[0m
+2025-07-20 16:18:47,352 - INFO -  * Restarting with stat
+2025-07-20 16:18:47,622 - WARNING -  * Debugger is active!
+2025-07-20 16:18:47,626 - INFO -  * Debugger PIN: 919-606-105
+2025-07-20 16:18:48,441 - INFO - 127.0.0.1 - - [20/Jul/2025 16:18:48] "GET / HTTP/1.1" 200 -
+2025-07-20 16:18:49,458 - INFO - Викторина начата для Артём Андреев в 2025-07-20 16:18:49.458273
+2025-07-20 16:18:49,459 - INFO - 127.0.0.1 - - [20/Jul/2025 16:18:49] "[32mGET /start_quiz HTTP/1.1[0m" 302 -
+2025-07-20 16:18:49,467 - INFO - 127.0.0.1 - - [20/Jul/2025 16:18:49] "GET /quiz HTTP/1.1" 200 -
+2025-07-20 16:18:51,337 - INFO - 127.0.0.1 - - [20/Jul/2025 16:18:51] "POST /quiz HTTP/1.1" 200 -
+2025-07-20 16:18:51,382 - INFO - 127.0.0.1 - - [20/Jul/2025 16:18:51] "GET /static/images/earth.jpg HTTP/1.1" 200 -
+2025-07-20 16:18:53,169 - INFO - 127.0.0.1 - - [20/Jul/2025 16:18:53] "POST /quiz HTTP/1.1" 200 -
+2025-07-20 16:18:53,191 - INFO - 127.0.0.1 - - [20/Jul/2025 16:18:53] "GET /static/images/barge_haulers_on_the_volga.jpg HTTP/1.1" 200 -
+2025-07-20 16:18:54,352 - INFO - 127.0.0.1 - - [20/Jul/2025 16:18:54] "POST /quiz HTTP/1.1" 200 -
+2025-07-20 16:18:55,456 - INFO - 127.0.0.1 - - [20/Jul/2025 16:18:55] "POST /quiz HTTP/1.1" 200 -
+2025-07-20 16:18:56,448 - INFO - 127.0.0.1 - - [20/Jul/2025 16:18:56] "[32mPOST /quiz HTTP/1.1[0m" 302 -
+2025-07-20 16:18:56,450 - INFO - Сохранение результата: Артём Андреев, баллы: 3, время: 6.992600917816162 сек
+2025-07-20 16:18:56,467 - INFO - 127.0.0.1 - - [20/Jul/2025 16:18:56] "GET /result HTTP/1.1" 200 -
+2025-07-20 16:19:00,047 - INFO - 127.0.0.1 - - [20/Jul/2025 16:19:00] "GET /leaderboard HTTP/1.1" 200 -
+2025-07-20 16:52:54,628 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-07-20 16:52:54,628 - INFO - [33mPress CTRL+C to quit[0m
+2025-07-20 16:52:54,629 - INFO -  * Restarting with stat
+2025-07-20 16:52:54,902 - WARNING -  * Debugger is active!
+2025-07-20 16:52:54,905 - INFO -  * Debugger PIN: 919-606-105
+2025-07-20 16:52:55,934 - INFO - 127.0.0.1 - - [20/Jul/2025 16:52:55] "GET / HTTP/1.1" 200 -
+2025-07-20 16:52:56,861 - INFO - Викторина начата для Артём Андреев в 2025-07-20 16:52:56.860983
+2025-07-20 16:52:56,861 - INFO - 127.0.0.1 - - [20/Jul/2025 16:52:56] "[32mGET /start_quiz HTTP/1.1[0m" 302 -
+2025-07-20 16:52:56,869 - INFO - 127.0.0.1 - - [20/Jul/2025 16:52:56] "GET /quiz HTTP/1.1" 200 -
+2025-07-20 16:52:58,061 - INFO - 127.0.0.1 - - [20/Jul/2025 16:52:58] "POST /quiz HTTP/1.1" 200 -
+2025-07-20 16:52:58,964 - INFO - 127.0.0.1 - - [20/Jul/2025 16:52:58] "POST /quiz HTTP/1.1" 200 -
+2025-07-20 16:52:59,010 - INFO - 127.0.0.1 - - [20/Jul/2025 16:52:59] "GET /static/images/flatiron.jpg HTTP/1.1" 200 -
+2025-07-20 16:53:00,116 - INFO - 127.0.0.1 - - [20/Jul/2025 16:53:00] "POST /quiz HTTP/1.1" 200 -
+2025-07-20 16:53:00,137 - INFO - 127.0.0.1 - - [20/Jul/2025 16:53:00] "GET /static/images/the_kiss.jpg HTTP/1.1" 200 -
+2025-07-20 16:53:01,203 - INFO - 127.0.0.1 - - [20/Jul/2025 16:53:01] "POST /quiz HTTP/1.1" 200 -
+2025-07-20 16:53:02,228 - INFO - 127.0.0.1 - - [20/Jul/2025 16:53:02] "[32mPOST /quiz HTTP/1.1[0m" 302 -
+2025-07-20 16:53:02,231 - INFO - Сохранение результата: Артём Андреев, баллы: 1, общее время: 5.37 сек, время на вопрос: 1.07 сек
+2025-07-20 16:53:02,238 - INFO - 127.0.0.1 - - [20/Jul/2025 16:53:02] "GET /result HTTP/1.1" 200 -
+2025-07-20 16:53:05,036 - INFO - 127.0.0.1 - - [20/Jul/2025 16:53:05] "GET /leaderboard HTTP/1.1" 200 -
+2025-07-20 16:56:40,621 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-07-20 16:56:40,621 - INFO - [33mPress CTRL+C to quit[0m
+2025-07-20 16:56:40,622 - INFO -  * Restarting with stat
+2025-07-20 16:56:40,938 - WARNING -  * Debugger is active!
+2025-07-20 16:56:40,942 - INFO -  * Debugger PIN: 919-606-105
+2025-07-20 16:56:41,910 - INFO - 127.0.0.1 - - [20/Jul/2025 16:56:41] "GET / HTTP/1.1" 200 -
+2025-07-20 16:56:42,893 - INFO - Викторина начата для Артём Андреев в 2025-07-20 16:56:42.893125
+2025-07-20 16:56:42,893 - INFO - 127.0.0.1 - - [20/Jul/2025 16:56:42] "[32mGET /start_quiz HTTP/1.1[0m" 302 -
+2025-07-20 16:56:42,900 - INFO - 127.0.0.1 - - [20/Jul/2025 16:56:42] "GET /quiz HTTP/1.1" 200 -
+2025-07-20 16:56:44,093 - INFO - 127.0.0.1 - - [20/Jul/2025 16:56:44] "POST /quiz HTTP/1.1" 200 -
+2025-07-20 16:56:45,076 - INFO - 127.0.0.1 - - [20/Jul/2025 16:56:45] "POST /quiz HTTP/1.1" 200 -
+2025-07-20 16:56:47,332 - INFO - 127.0.0.1 - - [20/Jul/2025 16:56:47] "POST /quiz HTTP/1.1" 200 -
+2025-07-20 16:56:48,531 - INFO - 127.0.0.1 - - [20/Jul/2025 16:56:48] "POST /quiz HTTP/1.1" 200 -
+2025-07-20 16:56:50,548 - INFO - 127.0.0.1 - - [20/Jul/2025 16:56:50] "[32mPOST /quiz HTTP/1.1[0m" 302 -
+2025-07-20 16:56:50,551 - INFO - Общее время: 0.00 сек, Среднее: 0.00 сек/вопрос
+2025-07-20 16:56:50,552 - INFO - Сохранение результата: Артём Андреев, баллы: 0, общее время: 0 сек, время на вопрос: 0.0 сек
+2025-07-20 16:56:50,564 - INFO - 127.0.0.1 - - [20/Jul/2025 16:56:50] "GET /result HTTP/1.1" 200 -
+2025-07-20 16:56:56,037 - INFO - 127.0.0.1 - - [20/Jul/2025 16:56:56] "GET /leaderboard HTTP/1.1" 200 -
+2025-07-20 17:01:06,957 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-07-20 17:01:06,958 - INFO - [33mPress CTRL+C to quit[0m
+2025-07-20 17:01:06,959 - INFO -  * Restarting with stat
+2025-07-20 17:01:07,226 - WARNING -  * Debugger is active!
+2025-07-20 17:01:07,230 - INFO -  * Debugger PIN: 919-606-105
+2025-07-20 17:01:08,412 - INFO - 127.0.0.1 - - [20/Jul/2025 17:01:08] "GET / HTTP/1.1" 200 -
+2025-07-20 17:01:09,701 - INFO - Викторина начата для Артём Андреев
+2025-07-20 17:01:09,702 - INFO - 127.0.0.1 - - [20/Jul/2025 17:01:09] "[32mGET /start_quiz HTTP/1.1[0m" 302 -
+2025-07-20 17:01:09,710 - INFO - 127.0.0.1 - - [20/Jul/2025 17:01:09] "GET /quiz HTTP/1.1" 200 -
+2025-07-20 17:01:11,701 - INFO - 127.0.0.1 - - [20/Jul/2025 17:01:11] "POST /quiz HTTP/1.1" 200 -
+2025-07-20 17:01:13,020 - INFO - 127.0.0.1 - - [20/Jul/2025 17:01:13] "POST /quiz HTTP/1.1" 200 -
+2025-07-20 17:01:13,067 - INFO - 127.0.0.1 - - [20/Jul/2025 17:01:13] "GET /static/images/sirius.jpg HTTP/1.1" 200 -
+2025-07-20 17:01:14,404 - INFO - 127.0.0.1 - - [20/Jul/2025 17:01:14] "POST /quiz HTTP/1.1" 200 -
+2025-07-20 17:01:15,477 - INFO - 127.0.0.1 - - [20/Jul/2025 17:01:15] "POST /quiz HTTP/1.1" 200 -
+2025-07-20 17:01:15,501 - INFO - 127.0.0.1 - - [20/Jul/2025 17:01:15] "GET /static/images/american_gothic.jpg HTTP/1.1" 200 -
+2025-07-20 17:01:17,538 - INFO - 127.0.0.1 - - [20/Jul/2025 17:01:17] "[32mPOST /quiz HTTP/1.1[0m" 302 -
+2025-07-20 17:01:17,540 - INFO - Общее время: 0.00 сек, Среднее: 0.00 сек/вопрос
+2025-07-20 17:01:17,541 - INFO - Сохранение результата: Артём Андреев, баллы: 1, общее время: 0 сек, время на вопрос: 0.0 сек
+2025-07-20 17:01:17,549 - INFO - 127.0.0.1 - - [20/Jul/2025 17:01:17] "GET /result HTTP/1.1" 200 -
+2025-07-20 17:01:22,403 - INFO - 127.0.0.1 - - [20/Jul/2025 17:01:22] "GET /leaderboard HTTP/1.1" 200 -
+2025-07-20 17:04:21,813 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-07-20 17:04:21,813 - INFO - [33mPress CTRL+C to quit[0m
+2025-07-20 17:04:21,814 - INFO -  * Restarting with stat
+2025-07-20 17:04:22,088 - WARNING -  * Debugger is active!
+2025-07-20 17:04:22,092 - INFO -  * Debugger PIN: 919-606-105
+2025-07-20 17:04:23,187 - INFO - 127.0.0.1 - - [20/Jul/2025 17:04:23] "GET / HTTP/1.1" 200 -
+2025-07-20 17:04:24,566 - INFO - Викторина начата для Артём Андреев
+2025-07-20 17:04:24,567 - INFO - 127.0.0.1 - - [20/Jul/2025 17:04:24] "[32mGET /start_quiz HTTP/1.1[0m" 302 -
+2025-07-20 17:04:24,574 - INFO - 127.0.0.1 - - [20/Jul/2025 17:04:24] "GET /quiz HTTP/1.1" 200 -
+2025-07-20 17:04:27,333 - INFO - 127.0.0.1 - - [20/Jul/2025 17:04:27] "POST /quiz HTTP/1.1" 200 -
+2025-07-20 17:04:27,382 - INFO - 127.0.0.1 - - [20/Jul/2025 17:04:27] "GET /static/images/sushi.jpg HTTP/1.1" 200 -
+2025-07-20 17:04:30,965 - INFO - 127.0.0.1 - - [20/Jul/2025 17:04:30] "POST /quiz HTTP/1.1" 200 -
+2025-07-20 17:04:34,773 - INFO - 127.0.0.1 - - [20/Jul/2025 17:04:34] "POST /quiz HTTP/1.1" 200 -
+2025-07-20 17:04:34,797 - INFO - 127.0.0.1 - - [20/Jul/2025 17:04:34] "GET /static/images/baroque_architecture.jpg HTTP/1.1" 200 -
+2025-07-20 17:04:37,740 - INFO - 127.0.0.1 - - [20/Jul/2025 17:04:37] "POST /quiz HTTP/1.1" 200 -
+2025-07-20 17:04:37,762 - INFO - 127.0.0.1 - - [20/Jul/2025 17:04:37] "GET /static/images/punch_card.jpg HTTP/1.1" 200 -
+2025-07-20 17:04:41,255 - INFO - 127.0.0.1 - - [20/Jul/2025 17:04:41] "[32mPOST /quiz HTTP/1.1[0m" 302 -
+2025-07-20 17:04:41,258 - INFO - Общее время: 0.00 сек, Среднее: 0.00 сек/вопрос
+2025-07-20 17:04:41,258 - INFO - Сохранение результата: Артём Андреев, баллы: 9, общее время: 0 сек, время на вопрос: 0.0 сек
+2025-07-20 17:04:41,267 - INFO - 127.0.0.1 - - [20/Jul/2025 17:04:41] "GET /result HTTP/1.1" 200 -
+2025-07-20 17:04:49,295 - INFO - 127.0.0.1 - - [20/Jul/2025 17:04:49] "GET /leaderboard HTTP/1.1" 200 -
+2025-07-20 17:11:33,766 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-07-20 17:11:33,767 - INFO - [33mPress CTRL+C to quit[0m
+2025-07-20 17:11:33,768 - INFO -  * Restarting with stat
+2025-07-20 17:11:34,038 - WARNING -  * Debugger is active!
+2025-07-20 17:11:34,042 - INFO -  * Debugger PIN: 919-606-105
+2025-07-20 17:11:35,485 - INFO - 127.0.0.1 - - [20/Jul/2025 17:11:35] "GET / HTTP/1.1" 200 -
+2025-07-20 17:11:36,822 - INFO - Викторина начата для Артём Андреев
+2025-07-20 17:11:36,823 - INFO - 127.0.0.1 - - [20/Jul/2025 17:11:36] "[32mGET /start_quiz HTTP/1.1[0m" 302 -
+2025-07-20 17:11:36,832 - INFO - 127.0.0.1 - - [20/Jul/2025 17:11:36] "GET /quiz HTTP/1.1" 200 -
+2025-07-20 17:11:36,887 - INFO - 127.0.0.1 - - [20/Jul/2025 17:11:36] "GET /static/images/ramen.jpg HTTP/1.1" 200 -
+2025-07-20 17:11:39,676 - INFO - 127.0.0.1 - - [20/Jul/2025 17:11:39] "POST /quiz HTTP/1.1" 200 -
+2025-07-20 17:11:41,989 - INFO - 127.0.0.1 - - [20/Jul/2025 17:11:41] "POST /quiz HTTP/1.1" 200 -
+2025-07-20 17:11:42,010 - INFO - 127.0.0.1 - - [20/Jul/2025 17:11:42] "[36mGET /static/images/parthenon.jpg HTTP/1.1[0m" 304 -
+2025-07-20 17:11:46,285 - INFO - 127.0.0.1 - - [20/Jul/2025 17:11:46] "POST /quiz HTTP/1.1" 200 -
+2025-07-20 17:11:48,998 - INFO - 127.0.0.1 - - [20/Jul/2025 17:11:48] "POST /quiz HTTP/1.1" 200 -
+2025-07-20 17:11:55,942 - INFO - 127.0.0.1 - - [20/Jul/2025 17:11:55] "[32mPOST /quiz HTTP/1.1[0m" 302 -
+2025-07-20 17:11:55,945 - INFO - Общее время: 0.00 сек, Среднее: 0.00 сек/вопрос
+2025-07-20 17:11:55,947 - INFO - Сохранение результата: Артём Андреев, баллы: 4, общее время: 0 сек, время на вопрос: 0.0 сек
+2025-07-20 17:11:56,009 - INFO - 127.0.0.1 - - [20/Jul/2025 17:11:56] "[35m[1mGET /result HTTP/1.1[0m" 500 -
+2025-07-20 17:11:56,026 - INFO - 127.0.0.1 - - [20/Jul/2025 17:11:56] "[36mGET /result?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2025-07-20 17:11:56,029 - INFO - 127.0.0.1 - - [20/Jul/2025 17:11:56] "[36mGET /result?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2025-07-20 17:11:56,078 - INFO - 127.0.0.1 - - [20/Jul/2025 17:11:56] "GET /result?__debugger__=yes&cmd=resource&f=console.png&s=q5CsnGmqj1Gnj8pe78A3 HTTP/1.1" 200 -
+2025-07-20 17:11:56,089 - INFO - 127.0.0.1 - - [20/Jul/2025 17:11:56] "[36mGET /result?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1[0m" 304 -

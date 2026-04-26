@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}Регистрация{% endblock %}
+
+{% block content %}
+<div class="card fade-in" style="max-width: 500px; margin: 3rem auto; border: 1px solid rgba(0, 206, 201, 0.3); border-radius: 12px; box-shadow: 0 10px 25px rgba(0, 206, 201, 0.2);">
+    <div class="card-header" style="background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%); padding: 1.8rem; border-radius: 12px 12px 0 0; text-align: center;">
+        <i class="fas fa-user-plus" style="font-size: 2rem; margin-bottom: 1rem; color: white;"></i>
+        <h1 class="text-center" style="color: white; margin: 0; font-weight: 600; letter-spacing: 0.5px; text-shadow: 0 2px 4px rgba(0,0,0,0.2);">Создать аккаунт</h1>
+    </div>
+
+    <div class="card-body" style="padding: 2.5rem; background-color: rgba(0, 206, 201, 0.03);">
+        <form method="POST" action="/register">
+            <div class="form-group" style="margin-bottom: 1.8rem;">
+                <label for="first_name" class="form-label" style="color: var(--accent); font-weight: 600; margin-bottom: 0.8rem; display: block; font-size: 1.1rem;">
+                    <i class="fas fa-user" style="margin-right: 8px;"></i>Имя:
+                </label>
+                <input type="text" id="first_name" name="first_name" class="form-control" required
+                       style="background-color: rgba(255,255,255,0.05); color: var(--text); border: 1px solid rgba(0, 206, 201, 0.3); padding: 14px; border-radius: 8px; width: 100%; font-size: 1rem;">
+                <small class="text-muted" style="color: var(--text-light); font-size: 0.85rem; display: block; margin-top: 6px;">Как мы можем к вам обращаться?</small>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 2rem;">
+                <label for="last_name" class="form-label" style="color: var(--accent); font-weight: 600; margin-bottom: 0.8rem; display: block; font-size: 1.1rem;">
+                    <i class="fas fa-users" style="margin-right: 8px;"></i>Фамилия:
+                </label>
+                <input type="text" id="last_name" name="last_name" class="form-control" required
+                       style="background-color: rgba(255,255,255,0.05); color: var(--text); border: 1px solid rgba(0, 206, 201, 0.3); padding: 14px; border-radius: 8px; width: 100%; font-size: 1rem;">
+                <small class="text-muted" style="color: var(--text-light); font-size: 0.85rem; display: block; margin-top: 6px;">Ваша фамилия для полного имени</small>
+            </div>
+
+            <button type="submit" class="btn btn-block"
+                    style="background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+                           color: var(--darker-bg); padding: 16px; font-size: 1.1rem; font-weight: 700;
+                           border-radius: 8px; border: none; margin-top: 1rem;
+                           transition: all 0.3s ease; cursor: pointer; letter-spacing: 0.5px;
+                           box-shadow: 0 4px 15px rgba(0, 206, 201, 0.3);">
+                <i class="fas fa-paper-plane" style="margin-right: 8px;"></i>Зарегистрироваться
+            </button>
+        </form>
+
+        <div class="divider" style="display: flex; align-items: center; margin: 2rem 0; color: var(--text-light);">
+            <span style="flex-grow: 1; height: 1px; background: rgba(0, 206, 201, 0.2);"></span>
+            <span style="padding: 0 1rem; font-size: 0.9rem;">Уже с нами?</span>
+            <span style="flex-grow: 1; height: 1px; background: rgba(0, 206, 201, 0.2);"></span>
+        </div>
+
+        <div class="text-center">
+            <a href="/login" class="btn btn-outline"
+               style="display: inline-block; padding: 12px 24px; border: 1px solid var(--primary);
+                      color: var(--primary); border-radius: 8px; text-decoration: none;
+                      transition: all 0.3s ease; font-weight: 600; width: 100%; max-width: 200px;">
+                <i class="fas fa-sign-in-alt" style="margin-right: 8px;"></i>Войти
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        transition: transform 0.4s ease, box-shadow 0.4s ease;
+        border: 1px solid rgba(0, 206, 201, 0.3);
+    }
+
+    .card:hover {
+        transform: translateY(-7px) rotate(0.5deg);
+        box-shadow: 0 15px 35px rgba(0, 206, 201, 0.25);
+    }
+
+    .form-control {
+        transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+        box-shadow: 0 0 0 3px rgba(0, 206, 201, 0.3);
+        outline: none;
+        background-color: rgba(255,255,255,0.08);
+        border-color: var(--accent);
+    }
+
+    .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0, 206, 201, 0.4) !important;
+    }
+
+    .btn-outline:hover {
+        background-color: var(--primary) !important;
+        color: white !important;
+        border-color: var(--primary) !important;
+    }
+
+    @media (max-width: 576px) {
+        .card {
+            margin: 2rem 1rem;
+            border-radius: 10px;
+        }
+
+        .card-header {
+            padding: 1.5rem;
+        }
+
+        .card-body {
+            padding: 1.8rem;
+        }
+    }
+</style>
+
+<!-- Font Awesome для иконок -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+{% endblock %}

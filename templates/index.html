@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Главная страница викторины{% endblock %}
+
+{% block content %}
+<div class="card fade-in" style="max-width: 800px; margin: 2rem auto; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 10px 25px rgba(0,0,0,0.3);">
+    <div class="card-header" style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); padding: 2.5rem; border-radius: 10px 10px 0 0;">
+        <h1 class="text-center" style="color: white; margin: 0; font-size: 2.5rem; text-shadow: 0 2px 4px rgba(0,0,0,0.2);">Проверь свои знания!</h1>
+    </div>
+
+    <div style="padding: 2rem;">
+        {% if user_name %}
+            <h2 style="color: var(--accent); margin-bottom: 1.5rem; text-align: center;">{{ user_name }}, начнем интеллектуальный вызов?</h2>
+        {% endif %}
+
+        <div style="background-color: rgba(255,255,255,0.05); padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem; border-left: 5px solid var(--accent);">
+            <p style="font-size: 1.1rem; color: var(--text-light); margin-bottom: 1rem; line-height: 1.7;">Что вас ждет:</p>
+            <ul style="margin-left: 1.5rem; color: var(--text-light);">
+                <li style="margin-bottom: 0.8rem; font-size: 1.05rem; display: flex; align-items: center;">
+                    <span style="display: inline-block; width: 8px; height: 8px; background-color: var(--accent); border-radius: 50%; margin-right: 10px;"></span>
+                    Вопросы разной сложности
+                </li>
+                <li style="margin-bottom: 0.8rem; font-size: 1.05rem; display: flex; align-items: center;">
+                    <span style="display: inline-block; width: 8px; height: 8px; background-color: var(--accent); border-radius: 50%; margin-right: 10px;"></span>
+                    Сложные вопросы приносят больше очков
+                </li>
+                <li style="font-size: 1.05rem; display: flex; align-items: center;">
+                    <span style="display: inline-block; width: 8px; height: 8px; background-color: var(--accent); border-radius: 50%; margin-right: 10px;"></span>
+                    Разнообразие вопросов, что даст вам больший кругозор
+                </li>
+            </ul>
+        </div>
+
+        <a href="/start_quiz" class="btn btn-block" style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+           color: white; padding: 1rem; font-size: 1.2rem; border-radius: 8px; text-align: center;
+           display: block; text-decoration: none; transition: all 0.3s ease; border: none;
+           box-shadow: 0 4px 6px rgba(0,0,0,0.2); font-weight: 600;">
+            Поехали!
+        </a>
+
+        <p class="text-center mt-4" style="color: var(--text-light); font-size: 0.9rem;">
+            Актуально на: <span style="color: var(--accent); font-weight: bold;">{{ current_date }}</span>
+        </p>
+    </div>
+</div>
+{% endblock %}
